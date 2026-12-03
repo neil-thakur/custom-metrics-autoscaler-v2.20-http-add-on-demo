@@ -1,0 +1,21 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: sample-app-scaler
+  namespace: http-add-on-example
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: sample-http-app
+  minReplicaCount: 0
+  maxReplicaCount: 10
+  cooldownPeriod: 30
+  triggers:
+    - type: external-push
+      metadata:
+        scalerAddress: keda-add-ons-http-external-scaler.openshift-keda.svc:9090
+        interceptorRoute: sample-app-interceptor
+
+# spec.triggers.metadata.scalerAddress specifies the endpoint for the HTTP Add-on scaler service. 
+# Must be keda-add-ons-http-external-scaler.openshift-keda.svc:9090.
