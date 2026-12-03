@@ -1,0 +1,47 @@
+apiVersion: http.keda.sh/v1beta1
+kind: InterceptorRoute
+metadata:
+  name: sample-app-interceptor
+  namespace: http-add-on-example
+spec:
+  rules:
+    - hosts:
+        - "oc get route sample-http-app -n openshift-keda -o jsonpath={.spec.host}"
+  target:
+    service: sample-http-app
+    port: 8080
+  scalingMetric:
+    requestRate:
+      targetValue: 5
+      window: 10s
+      granularity: 1s
+
+# metadata.name specifies a descriptive name for this interceptor route.
+
+# metadata.namespace specifies the namespace where you deployed your application.
+
+# spec.rules.hosts specifies the host name where traffic arrives for your application from your route or ingress. 
+# Use the generated route host name from the previous step.
+
+# spec.target.service specifies the name of your application’s service.
+
+# spec.target.port specifies the port exposed by the service. 
+# For example, if the service exposes port 80 and forwards to targetPort: 8080, the interceptor route must use port 80.
+
+# spec.scalingMetric specifies the metric that drives autoscaling. 
+# Set requests per second (requestRate), concurrent requests (concurrency), or both. 
+# If you set both, scaling uses whichever metric requires more replicas.
+
+# requestRate measures the number of requests per second, averaged over a sliding time window. You can set the following parameters:
+
+    # targetValue specifies the target number of requests per second for each replica. 
+    # The horizontal pod autoscaler (HPA) adds replicas when the average request rate for each pod rises above this value.
+
+    # window specifies the sliding time window used to calculate the average request rate. The default is 1 minute.
+
+    # granularity specifies the bucket size within that window. The default is 1 second. 
+    # A smaller value makes scaling more responsive and more sensitive to short bursts of traffic.
+
+  # concurrency measures the number of in-flight HTTP requests. 
+  # Set targetValue to the target number of concurrent requests for each replica. 
+  # The HPA adds replicas when the number of in-flight requests for each pod rises above this value. concurrency uses only targetValue.
