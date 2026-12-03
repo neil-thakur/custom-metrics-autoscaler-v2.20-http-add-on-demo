@@ -1,0 +1,26 @@
+# oc create route edge sample-http-app --service=keda-add-ons-http-interceptor-proxy --port=proxy -n openshift-keda
+  # <name> specifies a name for your route. Replace <name> with a name for your route.
+
+  # service=keda-add-ons-http-interceptor-proxy specifies the service you want to expose. 
+  # This must be keda-add-ons-http-interceptor-proxy.
+
+  # port=proxy specifies the port on the keda-add-ons-http-interceptor-proxy service that the route uses. 
+  # Specifying proxy sets the port to 8080. With an edge route, the port must be 8080.
+
+  # openshift-keda specifies the namespace where your route will be created. This must be openshift-keda.
+
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: sample-http-app
+  namespace: openshift-keda
+spec:
+  port:
+    targetPort: proxy
+  tls:
+    termination: edge
+  to:
+    kind: Service
+    name: keda-add-ons-http-interceptor-proxy
+    weight: 100
+  wildcardPolicy: None
