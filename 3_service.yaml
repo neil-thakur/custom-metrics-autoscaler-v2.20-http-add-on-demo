@@ -1,0 +1,15 @@
+# Pre-requisite: [oc new-project http-add-on-example; oc project http-add-on-example;]
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: sample-http-app
+  namespace: http-add-on-example
+spec:
+  selector:
+    app: sample-http-app
+  ports:
+  - name: http
+    port: 8080
+    targetPort: 8080
+    protocol: TCP
