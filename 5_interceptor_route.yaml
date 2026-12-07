@@ -6,15 +6,16 @@ metadata:
 spec:
   rules:
     - hosts:
-        - "oc get route sample-http-app -n openshift-keda -o jsonpath={.spec.host}"
+        - "sample-http-app-openshift-keda.apps.cluster-f469h.f469h.sandbox3561.opentlc.com"
+        # - "oc get route sample-http-app -n openshift-keda -o jsonpath={.spec.host}"
   target:
     service: sample-http-app
     port: 8080
   scalingMetric:
     requestRate:
-      targetValue: 5
-      window: 10s
-      granularity: 1s
+      targetValue: 5  # Target requests per second (RPS) per replica
+      window: 10s     # Sliding time window over which RPS is averaged
+      granularity: 1s # Bucket resolution used to slice the sliding window
 
 # metadata.name specifies a descriptive name for this interceptor route.
 
@@ -45,3 +46,11 @@ spec:
   # concurrency measures the number of in-flight HTTP requests. 
   # Set targetValue to the target number of concurrent requests for each replica. 
   # The HPA adds replicas when the number of in-flight requests for each pod rises above this value. concurrency uses only targetValue.
+
+    scalingMetric:
+    requestRate:
+      targetValue: 5  # Request rate per second (RPS) per replica                     | How fast do requests arrive?
+      window: 10s     # Sliding time window over which  request rate is calculated    | How much recent history counts?
+      granularity: 1s # Bucket resolution used to slice the sliding window            | How smoothly does that history update?
+    concurrency:
+      targetValue: 5  # Target concurrent request count per replica                   | How many requests are actively being processed?
