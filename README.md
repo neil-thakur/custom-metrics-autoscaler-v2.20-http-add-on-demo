@@ -1,1 +1,1 @@
-Example adapted from: [TODO](https://example.com)
+Example adapted from: [3.7 - Scaling apps based on HTTP traffic](https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/html/nodes/automatically-scaling-pods-with-the-custom-metrics-autoscaler-operator#nodes-cma-autoscaling-custom-http-add-on-configure-app-scaling_nodes-cma-autoscaling-custom-http-add-on)
