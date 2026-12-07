@@ -15,6 +15,7 @@ metadata:
   name: sample-http-app
   namespace: openshift-keda
 spec:
+  host: sample-http-app-openshift-keda.apps.cluster-f469h.f469h.sandbox3561.opentlc.com
   port:
     targetPort: proxy
   tls:
