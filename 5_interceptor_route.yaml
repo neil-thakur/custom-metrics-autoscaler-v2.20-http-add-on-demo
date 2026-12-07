@@ -47,10 +47,10 @@ spec:
   # Set targetValue to the target number of concurrent requests for each replica. 
   # The HPA adds replicas when the number of in-flight requests for each pod rises above this value. concurrency uses only targetValue.
 
-    scalingMetric:
-    requestRate:
-      targetValue: 5  # Request rate per second (RPS) per replica                     | How fast do requests arrive?
-      window: 10s     # Sliding time window over which  request rate is calculated    | How much recent history counts?
-      granularity: 1s # Bucket resolution used to slice the sliding window            | How smoothly does that history update?
-    concurrency:
-      targetValue: 5  # Target concurrent request count per replica                   | How many requests are actively being processed?
+    # scalingMetric:
+    # requestRate:
+    #   targetValue: 5  # Request rate per second (RPS) per replica                     | How fast do requests arrive?
+    #   window: 10s     # Sliding time window over which  request rate is calculated    | How much recent history counts?
+    #   granularity: 1s # Bucket resolution used to slice the sliding window            | How smoothly does that history update?
+    # concurrency:
+    #   targetValue: 5  # Target concurrent request count per replica                   | How many requests are actively being processed?
